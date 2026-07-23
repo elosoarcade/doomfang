@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+    "identifier": "eoa:great_fang"
+    },
+
+    
+    "tags": [ "crafting_table" ],
+    "pattern": [
+      "X",
+      "X",      
+      "#"
+    ],
+    "key": {
+      "#": {
+        "item": "minecraft:stick"
+      },
+      "X": {
+        "item": "eoa:big_fang"
+      }
+    },
+	"unlock": [
+        {
+          "item": "eoa:big_fang"
+        }
+    ],
+    "result": {
+      "item": "eoa:great_fang"
+    }
+  }
+}

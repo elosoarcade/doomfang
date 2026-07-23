@@ -1,0 +1,10 @@
+{
+	"texture_data": {
+		"great_fang": {
+			"textures": "textures/items/great_fang.png"
+		},
+		"big_fang": {
+			"textures": "textures/items/big_fang.png"
+		}		
+	}
+}

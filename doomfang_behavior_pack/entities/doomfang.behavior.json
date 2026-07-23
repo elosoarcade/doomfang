@@ -1,0 +1,260 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "eoa:doomfang",
+			"spawn_category": "creature",
+			"is_spawnable": true,
+			"is_summonable": true
+		},
+		"component_groups": {
+			"eoa:doomfang_normal": {
+				"minecraft:behavior.melee_box_attack": {
+					"priority": 3,
+					"can_spread_on_fire": true,
+					"speed_multiplier": 1.2
+				},
+				"minecraft:timer": {
+					"looping": true,
+					"time": {
+						"range_min": 12,
+						"range_max": 25
+					},
+					"time_down_event": {
+						"event": "eoa:doomfang_try_sonic_boom",
+						"target": "self"
+					}
+				}
+			},
+			"eoa:doomfang_stunned": {
+				"minecraft:is_stunned": {},
+				"minecraft:timer": {
+					"looping": false,
+					"time": 2.0,
+					"time_down_event": {
+						"event": "eoa:doomfang_start_roar",
+						"target": "self"
+					}
+				}
+			},
+			"eoa:doomfang_roaring": {
+				"minecraft:behavior.knockback_roar": {
+					"priority": 1,
+					"duration": 1.2,
+					"attack_time": 0.5,
+					"knockback_damage": 3,
+					"knockback_horizontal_strength": 3,
+					"knockback_vertical_strength": 0.5,
+					"knockback_range": 6,
+					"knockback_filters": {
+						"test": "is_family",
+						"subject": "other",
+						"operator": "!=",
+						"value": "eoa:doomfang"
+					},
+					"damage_filters": {
+						"test": "is_family",
+						"subject": "other",
+						"value": "player"
+					},
+					"on_roar_end": {
+						"event": "eoa:doomfang_end_roar",
+						"target": "self"
+					}
+				}
+			},
+			"eoa:doomfang_sonic": {
+				"minecraft:behavior.sonic_boom": {
+					"priority": 4,
+					"duration": 2.5,
+					"attack_damage": 10,
+					"attack_cooldown": 8,
+					"knockback_horizontal_strength": 3,
+					"knockback_vertical_strength": 0.5,
+					"attack_range_horizontal": 15,
+					"attack_range_vertical": 20,
+					"attack_sound": "eoa.doomfang.sonic_boom",
+					"charge_sound": "eoa.doomfang.sonic_charge"
+				},
+				"minecraft:timer": {
+					"looping": false,
+					"time": 2.0,
+					"time_down_event": {
+						"event": "eoa:doomfang_end_sonic",
+						"target": "self"
+					}
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": ["doomfang", "mob"]
+			},
+			"minecraft:collision_box": {
+				"width": 0.65,
+				"height": 0.8
+			},
+			"minecraft:health": {
+				"value": 750,
+				"max": 750
+			},
+			"minecraft:movement": {
+				"value": 0.3
+			},
+			"minecraft:navigation.walk": {
+				"can_pass_doors": true,
+				"can_walk": true,
+				"can_break_doors": true,
+				"can_path_over_water": true,
+				"avoid_water": true,
+				"avoid_damage_blocks": true
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:jump.static": {},
+			"minecraft:can_climb": {},
+			"minecraft:attack": {
+				"damage": 9
+			},
+			"minecraft:loot": {
+				"table": "loot_tables/entities/doomfang.json"
+			},
+			"minecraft:boss": {
+				"should_darken_sky": false,
+				"hud_range": 32,
+				"name": "Doomfang"
+			},
+			"minecraft:experience_reward": {
+				"on_death": "query.last_hit_by_player ? 2400 : 0"
+			},
+			"minecraft:scale": {
+				"value": 3.5
+			},
+			"minecraft:fire_immune": {},
+			"minecraft:knockback_resistance": {
+				"value": 0.7
+			},
+			"minecraft:behavior.nearest_attackable_target": {
+				"priority": 1,
+				"must_see": true,
+				"reselect_targets": true,
+				"entity_types": [
+					{
+						"filters": {
+							"test": "is_family",
+							"subject": "other",
+							"value": "player"
+						},
+						"max_dist": 32
+					}
+				]
+			},
+			"minecraft:behavior.hurt_by_target": {
+				"priority": 2,
+				"entity_types": [
+					{
+						"filters": {
+							"test": "is_family",
+							"subject": "other",
+							"operator": "!=",
+							"value": "breeze"
+						}
+					}
+				]
+			},
+			"minecraft:behavior.look_at_player": {
+				"priority": 8,
+				"look_distance": 8.0,
+				"probability": 0.02
+			},
+			"minecraft:behavior.random_stroll": {
+				"priority": 9,
+				"speed_multiplier": 0.8
+			},
+			"minecraft:behavior.random_look_around": {
+				"priority": 10
+			},
+			"minecraft:physics": {},
+			"minecraft:buoyant": {
+				"base_buoyancy": 1.0,
+				"apply_gravity": false,
+				"can_auto_step_from_liquid": true,
+				"movement_type": "bobbing",
+				"liquid_blocks": [
+					"minecraft:water",
+					"minecraft:flowing_water",
+					"minecraft:lava",
+					"minecraft:flowing_lava"
+				]
+			},
+			"minecraft:pushable": {
+				"is_pushable": true,
+				"is_pushable_by_piston": true
+			},
+			"minecraft:conditional_bandwidth_optimization": {},
+			"minecraft:ravager_blocked": {
+				"knockback_strength": 3.0,
+				"reaction_choices": [
+					{
+						"weight": 1,
+						"value": {
+							"event": "eoa:doomfang_become_stunned",
+							"target": "self"
+						}
+					}
+				]
+			}
+		},
+		"events": {
+			"minecraft:entity_spawned": {
+				"add": {
+					"component_groups": ["eoa:doomfang_normal"]
+				}
+			},
+			"eoa:doomfang_become_stunned": {
+				"remove": {
+					"component_groups": ["eoa:doomfang_normal", "eoa:doomfang_sonic"]
+				},
+				"add": {
+					"component_groups": ["eoa:doomfang_stunned"]
+				}
+			},
+			"eoa:doomfang_start_roar": {
+				"remove": {
+					"component_groups": ["eoa:doomfang_stunned"]
+				},
+				"add": {
+					"component_groups": ["eoa:doomfang_roaring"]
+				}
+			},
+			"eoa:doomfang_end_roar": {
+				"remove": {
+					"component_groups": ["eoa:doomfang_roaring"]
+				},
+				"add": {
+					"component_groups": ["eoa:doomfang_normal"]
+				}
+			},
+			"eoa:doomfang_try_sonic_boom": {
+				"filters": {
+					"test": "has_target",
+					"subject": "self",
+					"value": true
+				},
+				"add": {
+					"component_groups": ["eoa:doomfang_sonic"]
+				},
+				"remove": {
+					"component_groups": ["eoa:doomfang_normal"]
+				}
+			},
+			"eoa:doomfang_end_sonic": {
+				"remove": {
+					"component_groups": ["eoa:doomfang_sonic"]
+				},
+				"add": {
+					"component_groups": ["eoa:doomfang_normal"]
+				}
+			}
+		}
+	}
+}

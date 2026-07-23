@@ -1,0 +1,24 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Doomfang (R)",
+		"description": "Adds Doomfang boss to Bedrock by El Oso Arcade",
+		"uuid": "40847fcd-2286-2809-a428-cb18e0c5127e",
+		"version": [1, 0, 0],
+		"min_engine_version": [1, 16, 0]
+	},
+	"metadata": {
+		"authors": ["El Oso Arcade"],
+		"license": "CC BY-NC-ND 4.0 - Doomfang MCBE Add-On",
+		"product_type": "addon",
+		"url": "https://github.com/elosoarcade/doomfang"
+	},
+	"modules": [
+		{
+			"description": "Doomfang",
+			"type": "resources",
+			"uuid": "7e9e636f-69fd-6ea1-ab37-73479f079b6c",
+			"version": [1, 0, 0]
+		}
+	]
+}
