@@ -5,10 +5,10 @@ Doomfang will spawn in forests during dusk. You'll be able to spot it from a dis
 
 Once defeated, it will drop 2400 XP points and its two fangs. With these, you can craft a sword called Great Fang, which deals 10 damage, has 1562 durability, and comes with the maximum available enchantment levels.
 
-*   ❤️ HP: 750
-*   ⚔️ ATK: 9
+*   ❤️ HP:1000
+*   ⚔️ ATK: 10
 *   ✨ EXP: 2400
 
 _This addon is optimized to run effectively on Realms and dedicated servers with minimal hardware resource consumption and its available in english and español._ 🇬🇧 🇲🇽
 
-<img width="1200" height="675" alt="doomfang-cover_20260722_173300_0000" src="https://github.com/user-attachments/assets/aced0928-490a-4fd1-a483-f82480da1b6f" />
+<img width="1200" height="675" alt="doomfang-cover_20260730_202021_0000" src="https://github.com/user-attachments/assets/46666313-d564-49d7-8300-16f2c8718e07" />
